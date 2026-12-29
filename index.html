@@ -196,8 +196,8 @@ const CONFIG = {
   companyName: '向兴室内装饰',
   fullName: '向兴室内装饰有限公司',
   area: '广东省惠州市惠阳区及周边',
-  phone: '待填写',
-  wechat: '待填写',
+  phone: '15814023808',
+  wechat: '15814023808',
   address: '惠阳区（详细地址待填写）',
   // 市场参考单价（元/㎡），区间 [低, 高]。替换为自家单价后重新部署即可。
   prices: {
@@ -386,7 +386,7 @@ $('copyBooking').addEventListener('click', async () => {
 /* 联系方式 */
 $('contactCompany').textContent = CONFIG.fullName;
 $('contactArea').textContent = CONFIG.area;
-$('contactPhone').textContent = CONFIG.phone;
+$('contactPhone').innerHTML = '<a href="tel:' + CONFIG.phone + '">' + CONFIG.phone + '</a>';
 $('contactWechat').textContent = CONFIG.wechat;
 $('contactAddress').textContent = CONFIG.address;
 
