@@ -89,6 +89,11 @@ footer{text-align:center;padding:48px 20px 56px;color:var(--muted);font-size:14p
   .hero{padding:28px 24px 8px}.section{padding:56px 24px 8px}
 }
 #quoteDetail{white-space:pre-line;line-height:1.8}
+
+.brand{font-size:20px;font-weight:800;letter-spacing:.02em;color:#111;text-decoration:none}
+.nav nav a{background:#f0f0ee!important;color:#111!important;border:1px solid #ddd}
+input[type=range]{width:100%;height:36px;accent-color:#111}
+#areaVal{font-weight:800}
 </style>
 </head>
 <body>
@@ -131,8 +136,8 @@ footer{text-align:center;padding:48px 20px 56px;color:var(--muted);font-size:14p
     <h2>在线算预算</h2>
     <p class="hint">填面积、选做法，马上出参考区间。市场参考价，最终以量房为准。</p>
     <form id="quoteForm" class="form" novalidate>
-      <label>面积（㎡）<input type="number" id="area" inputmode="decimal" min="1" max="100000" value="100" required></label>
-      <label>空间类型<select id="spaceType"><option>商铺</option><option>餐饮</option><option>办公室</option><option>厂房仓库</option></select></label>
+      <label>面积（㎡）<span id="areaVal">100㎡</span><input type="range" id="areaRange" min="10" max="1000" step="10" value="100"><input type="number" id="area" inputmode="decimal" min="1" max="100000" value="100" required></label>
+      <label>空间类型<select id="spaceType"><option>商铺</option><option>餐饮</option><option>办公室</option><option>厂房仓库</option><option>家装住宅</option><option>美容美发</option><option>酒店民宿</option></select></label>
       <label>吊顶做法<select id="ceiling"></select></label>
       <label>地面做法<select id="floor"></select></label>
       <label class="check"><input type="checkbox" id="demolition"> 需要拆旧</label>
@@ -221,7 +226,7 @@ const CONFIG = {
     },
     demolition: [25, 45],
     highCeilingRate: [0.12, 0.20],
-    spaceFactor: { '商铺': 1, '餐饮': 1.08, '办公室': 1, '厂房仓库': 0.92 }
+    spaceFactor: { '商铺': 1, '餐饮': 1.08, '办公室': 1, '厂房仓库': 0.92, '家装住宅': 1.05, '美容美发': 1.08, '酒店民宿': 1.1 }
   }
 };
 
@@ -399,6 +404,8 @@ $('contactAddress').textContent = CONFIG.address;
 renderFilters();
 renderCases();
 calculateQuote();
+
+const ar=$('areaRange'); if(ar){ar.addEventListener('input',()=>{$('area').value=ar.value;$('areaVal').textContent=ar.value+'㎡';calculateQuote();}); $('area').addEventListener('input',()=>{ar.value=Math.min(1000,Math.max(10,Number($('area').value)||10));$('areaVal').textContent=$('area').value+'㎡';});}
 </script>
 <div class="sticky-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid #e5e5e0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px">
  <a href="tel:15814023808" onclick="return confirm('拨打 15814023808？')" style="flex:1;text-align:center;padding:12px;border-radius:12px;background:#111;color:#fff;text-decoration:none;font-weight:600">打电话</a>
