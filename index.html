@@ -218,9 +218,9 @@ const CASES=[
  ['永申 · 矿棉板吊顶','办公室','惠阳区 · 永申','大面积矿棉板吊顶实拍','yongshen-ceiling.jpg'],
  ['长发东街 · 办公室吊顶','办公室','惠阳区 · 长发东街','办公室吊顶与墙面完工实拍','changfa-office.jpg'],
  ['桔园路 · 吊顶灯光','办公室','惠阳区 · 桔园路','铝扣板吊顶与灯带实拍','juyuan-ceiling.jpg'],
- ['陕建项目部 · 室内大厅','办公室','陕建项目部','吊顶、隔墙与地面完工实拍，2025-04-14拍摄','shanjian-hall.jpg'],
- ['陕建项目部 · 会议室','办公室','陕建项目部','会议室吊顶与墙面完工实拍，2025-04-14拍摄','shanjian-meeting.jpg'],
- ['陕建项目部 · 外立面','厂房','陕建项目部','项目部外立面实拍，2025-04-14拍摄','shanjian-facade.jpg'],
+ ['陕建项目部 · 室内大厅','办公室','陕建项目部','吊顶、隔墙与地面完工实拍','shanjian-hall.jpg'],
+ ['陕建项目部 · 会议室','办公室','陕建项目部','会议室吊顶与墙面完工实拍','shanjian-meeting.jpg'],
+ ['陕建项目部 · 外立面','厂房','陕建项目部','项目部外立面实拍','shanjian-facade.jpg'],
  ['伯恩光学永湖园区 · 吊顶施工','厂房','惠阳区 · 永湖园区','石膏板吊顶与龙骨施工实拍','boen-ceiling.jpg'],
  ['天湖高新产业园 · 厂房隔墙','厂房','惠阳区 · 天湖高新产业园','厂房隔墙与空间分隔实拍','tianhu-partition.jpg'],
  ['948乡道 · 钢结构厂房','厂房','惠阳区 · 948乡道','钢结构与砌块进场实拍','948-steel.jpg'],
@@ -233,7 +233,7 @@ const CASES=[
 ].map(([title,category,location,desc,img])=>({title,category,location,desc,image:IMG[img]}));
 function caseHTML(c){return `<article class="case"><button data-image="${c.image}" data-title="${c.title}"><img src="${c.image}" alt="${c.title}" loading="lazy"></button><div class="case-body"><h3>${c.title}</h3><p class="case-meta">${c.category} · ${c.location}</p><p>${c.desc}</p></div></article>`;}
 function bindCases(el){el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('lightboxImg').src=b.dataset.image;$('lightboxCaption').textContent=b.dataset.title;$('lightbox').hidden=false;}));}
-const HOME_TITLES=['湘邻呷鱼 · 门头','湘邻呷鱼 · 包间','慕颜阁美容美发 · 门头','慕颜阁美容美发 · 营业区','永申 · 矿棉板吊顶','伯恩光学永湖园区 · 吊顶施工'];
+const HOME_TITLES=['湘邻呷鱼 · 门头','湘邻呷鱼 · 包间','慕颜阁美容美发 · 门头','慕颜阁美容美发 · 营业区','永申 · 矿棉板吊顶','伯恩光学永湖园区 · 吊顶施工','陕建项目部 · 室内大厅','陕建项目部 · 会议室','陕建项目部 · 外立面'];
 $('homeCases').innerHTML=HOME_TITLES.map(t=>CASES.find(c=>c.title===t)).filter(Boolean).map(caseHTML).join('');bindCases($('homeCases'));
 let activeCat='全部';
 function renderCases(){
