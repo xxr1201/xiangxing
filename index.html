@@ -88,6 +88,7 @@ footer{text-align:center;padding:48px 20px 56px;color:var(--muted);font-size:14p
   .form label:last-of-type,.form .error,.form button{grid-column:1/-1}
   .hero{padding:28px 24px 8px}.section{padding:56px 24px 8px}
 }
+#quoteDetail{white-space:pre-line;line-height:1.8}
 </style>
 </head>
 <body>
@@ -320,7 +321,7 @@ function calculateQuote() {
     if (!range || (range[0] === 0 && range[1] === 0)) return;
     low += area * range[0] * factor;
     high += area * range[1] * factor;
-    parts.push(`${label} ${range[0]}–${range[1]}元/㎡`);
+    parts.push(`${label}：${range[0]}–${range[1]}元/㎡，约${money(area*range[0]*factor)}–${money(area*range[1]*factor)}`);
   };
   let ceilingRange = p.ceiling[ceilingName].slice();
   if ($('highCeiling').checked && ceilingRange[1] > 0) {
@@ -336,7 +337,7 @@ function calculateQuote() {
   $('quoteTotal').textContent = low === 0 ? '请选择做法' : `${money(low)} – ${money(high)}`;
   $('quoteDetail').textContent = low === 0
     ? '吊顶和地面至少选一项。'
-    : `${space} ${area}㎡ · ${parts.join(' · ')}。市场参考，最终以量房为准。`;
+    : `${space} ${area}㎡，折合${money(low/area)}–${money(high/area)}/㎡。\n${parts.join('\n')}\n市场参考，最终以量房为准。`;
   return { area, space, ceilingName, floorName, low, high };
 }
 
