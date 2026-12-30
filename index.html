@@ -268,7 +268,8 @@ $('bookingForm').addEventListener('submit',e=>{
   $('bkTime').value.trim()?`期望时间：${$('bkTime').value.trim()}`:'',
   $('bkNote').value.trim()?`需求：${$('bkNote').value.trim()}`:'',
   q&&q.low>0?`在线预算参考：${money(q.low)} – ${money(q.high)}（${q.ceiling} / ${q.floor}）`:''].filter(Boolean);
- $('bookingText').value=lines.join('\n');$('bookingOutput').hidden=false;$('copyStatus').textContent='';
+ $('bookingText').value=lines.join('\n');$('bookingOutput').hidden=false;$('copyStatus').textContent='正在通知店主…';
+ fetch('https://www.pushplus.plus/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:'c4a051c64b0d4f8fbe3323df422a654e',title:'新预约量房',content:lines.join('<br>'),template:'html'})}).then(r=>r.json()).then(d=>{$('copyStatus').textContent=d.code===200?'已通知店主，请保持电话畅通。':'通知未送达，请复制后发微信。';}).catch(()=>{$('copyStatus').textContent='通知未送达，请复制后发微信。';});
  $('bookingOutput').scrollIntoView({behavior:'smooth',block:'center'});
 });
 $('copyBooking').addEventListener('click',async()=>{
